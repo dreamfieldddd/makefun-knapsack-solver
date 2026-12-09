@@ -31,11 +31,9 @@ def solve_case(items, W):
         for wi, vi in items:
             if vi == 0:
                 continue
-            d = dp
-            for c in range(cap, wi - 1, -1):
-                nv = d[c - wi] + vi
-                if nv > d[c]:
-                    d[c] = nv
+            # slice sweep: the comprehension runs the inner loop at C speed
+            dp[wi:] = [a if a >= b + vi else b + vi
+                       for a, b in zip(dp[wi:], dp[:cap + 1 - wi])]
         return dp[cap]
     if method == 1:
         INF = 1 << 62
